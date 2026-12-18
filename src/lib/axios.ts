@@ -13,17 +13,19 @@ declare module 'axios' {
 
 /**
  * Origin/path prefix for the Laravel API.
- * "/" uses same-origin Vite/Vercel proxies; an absolute URL remains supported
- * for deployments that deliberately use a direct cross-origin API.
+ * Defaults to the deployed API when no environment override is configured.
  */
-export const API_ORIGIN = (import.meta.env.VITE_API_URL ?? 'http://localhost:8000').replace(/\/+$/, '')
+export const API_ORIGIN = (import.meta.env.VITE_API_URL ?? 'https://task.eleasing.pro').replace(/\/+$/, '')
+
+axios.defaults.baseURL = `${API_ORIGIN}/api/v1`
+axios.defaults.withCredentials = true
 
 /**
  * The single Axios instance used by every API module.
  * Sanctum SPA authentication relies on the session cookie (withCredentials)
  * and the XSRF-TOKEN cookie echoed back as the X-XSRF-TOKEN header.
- * Prefer same-origin proxying; direct cross-origin Sanctum requires compatible
- * third-party-cookie and CSRF configuration.
+ * Direct cross-origin Sanctum requires compatible CORS, cookie-domain, and
+ * third-party-cookie configuration.
  */
 export const http = axios.create({
   baseURL: `${API_ORIGIN}/api/v1`,
