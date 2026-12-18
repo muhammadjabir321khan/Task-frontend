@@ -17,7 +17,7 @@ declare module 'axios' {
  */
 export const API_ORIGIN = (import.meta.env.VITE_API_URL ?? 'https://task.eleasing.pro').replace(/\/+$/, '')
 
-axios.defaults.baseURL = `${API_ORIGIN}/api/v1`
+axios.defaults.baseURL = API_ORIGIN
 axios.defaults.withCredentials = true
 
 /**
