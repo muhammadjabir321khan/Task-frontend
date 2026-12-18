@@ -13,10 +13,20 @@ export default defineConfig({
   },
   server: {
     // Must be "localhost" (not 127.0.0.1) so the browser shares the Sanctum
-    // session/XSRF cookies with the API at http://localhost:8000.
+    // session/XSRF cookies with the local proxy.
     host: 'localhost',
     port: 5173,
     strictPort: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8000',
+        changeOrigin: true,
+      },
+      '/sanctum': {
+        target: 'http://localhost:8000',
+        changeOrigin: true,
+      },
+    },
   },
   preview: {
     host: 'localhost',

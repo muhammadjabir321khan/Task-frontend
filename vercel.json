@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/api/:path*", "destination": "https://task.eleasing.pro/api/:path*" },
+    { "source": "/sanctum/:path*", "destination": "https://task.eleasing.pro/sanctum/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
